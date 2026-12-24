@@ -1,0 +1,6 @@
+{
+    "name": "LedVenue",
+    "rootNamespace": "LedVenue",
+    "references": ["MoonCellLEDInput", "Unity.InputSystem", "UnityEngine.UI", "Unity.RenderPipelines.Core.Runtime", "Unity.RenderPipelines.Universal.Runtime"],
+    "autoReferenced": true
+}

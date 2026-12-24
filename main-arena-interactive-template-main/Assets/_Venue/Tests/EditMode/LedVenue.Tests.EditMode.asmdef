@@ -1,0 +1,9 @@
+{
+    "name": "LedVenue.Tests.EditMode",
+    "references": ["LedVenue", "MoonCellLEDInput", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "includePlatforms": ["Editor"],
+    "overrideReferences": true,
+    "precompiledReferences": ["nunit.framework.dll"],
+    "autoReferenced": false,
+    "defineConstraints": ["UNITY_INCLUDE_TESTS"]
+}

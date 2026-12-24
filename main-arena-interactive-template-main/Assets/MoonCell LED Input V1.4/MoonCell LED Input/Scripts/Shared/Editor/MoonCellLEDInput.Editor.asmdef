@@ -1,0 +1,6 @@
+{
+    "name": "MoonCellLEDInput.Editor",
+    "rootNamespace": "MoonCellLEDInput",
+    "references": ["MoonCellLEDInput"],
+    "includePlatforms": ["Editor"]
+}

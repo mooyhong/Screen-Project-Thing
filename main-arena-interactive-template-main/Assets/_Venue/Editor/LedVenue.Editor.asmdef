@@ -1,0 +1,6 @@
+{
+    "name": "LedVenue.Editor",
+    "rootNamespace": "LedVenue.EditorTools",
+    "references": ["LedVenue"],
+    "includePlatforms": ["Editor"]
+}
