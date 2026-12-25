@@ -16,7 +16,7 @@
 <div class="metrics"><div><strong id="raw">0</strong>Cell presses</div><div><strong id="count">0</strong>Fireworks</div></div>
 <p>Click anywhere on the floor preview to launch a firework.</p>
 <div class="actions"><button id="test">Test step</button><button id="pause">Pause inputs</button><button id="reset">Reset</button></div></div>
-<div class="sound"><button id="mute">Mute</button><input type="range" aria-label="Chime volume" id="volume" min="0" max="100" step="10"><small id="level"></small></div>
+<div class="sound"><button id="mute">Mute</button><input type="range" aria-label="Music and chime volume" id="volume" min="0" max="100" step="10"><small id="level"></small></div>
 </article></main>
 <dialog id="settings">
 <h2>Display setup <button id="close">Close</button></h2>
@@ -30,4 +30,4 @@
 <label for="floorNum">Floor</label><input id="floorNum" type="number" min="1" max="64"><input id="floorSize" aria-label="Floor size"></div>
 <button id="save">Save for next launch</button><p id="result" role="status"></p>
 </dialog>
-<div id="badge" hidden></div><script src="control.js"></script></body></html>
+<div id="badge" hidden></div><script src="control.js"></script><script src="music.js"></script></body></html>

@@ -21,6 +21,7 @@
  }
  const setVolume=()=>{
    localStorage.setItem('volume',volume);localStorage.setItem('mute',muted)
+   window.dispatchEvent(new Event('aurora-volume'))
    el('mute').textContent=muted?'Unmute':'Mute'
    el('volume').value=volume*100
    el('level').textContent=muted?'Off':Math.round(volume*100)+'%'
@@ -93,7 +94,7 @@
  confirmButton('reset',()=>{count=0;el('count').textContent=0;send('reset')})
  confirmButton('quit',()=>{
    if(window.pywebview?.api)window.pywebview.api.quit_show()
-   else{el('floorPreview').remove();el('wallPreview').remove();document.body.textContent='Preview ended. Close this tab and stop Preview.bat with Ctrl+C.'}
+   else{window.dispatchEvent(new Event('aurora-stop'));el('floorPreview').remove();el('wallPreview').remove();document.body.textContent='Preview ended. Close this tab and stop Preview.bat with Ctrl+C.'}
  })
  addEventListener('keydown',e=>{
    if(e.key==='F3'){e.preventDefault();form.open?form.close():form.showModal()}

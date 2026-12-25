@@ -32,7 +32,7 @@ class Handler(SimpleHTTPRequestHandler):
         if name in ('input.js','control.js'):
             return str(base / name)
         if name in ('floor.html','wall.html','admin.html','demo.html','admin.css',
-                    'scene.css','fit.js','wave.js','effects.js','village.jpg') or (
+                    'music.js','sleigh_ride_to_the_lake.mp3','scene.css','fit.js','wave.js','effects.js','village.jpg') or (
                     name.startswith('wave/') and name[5:-4].isdigit() and name.endswith('.png')):
             return str(graphics / name)
         return str(base / '.unavailable-resource')
@@ -98,4 +98,3 @@ if __name__=='__main__':
         if '--quiet' not in sys.argv:webbrowser.open_new(url)
     try:threading.Event().wait()
     except KeyboardInterrupt:server.shutdown()
-
