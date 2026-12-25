@@ -1,0 +1,13 @@
+*{box-sizing:border-box}
+body{margin:0;background:#000;overflow:hidden;color:#fff6da;touch-action:none;user-select:none}
+section{position:relative;overflow:hidden}
+#wall{background:#0a1944 url(village.jpg) center/100% 100% no-repeat}
+#floor{background:radial-gradient(ellipse at 50% 10%,#145674,transparent 65%),linear-gradient(115deg,#111d51,#072840 54%,#241953);cursor:crosshair}
+canvas{position:absolute;inset:0;width:100%;height:100%}
+aside{position:absolute;bottom:8%;width:100%;text-align:center;pointer-events:none;font:500 clamp(11px,1.8vmin,24px) system-ui;text-shadow:0 1px 5px #000}
+aside b{display:block;font:normal clamp(16px,3.8vmin,52px) Georgia,serif;margin-bottom:.2em}
+#wave{position:absolute;left:53.515625%;top:57.4074074074%;width:5.859375%;height:24.0740740741%;pointer-events:none}
+#wave img{width:100%;height:100%;display:block}
+body.demo{height:100dvh;display:flex;align-items:center;justify-content:center;flex-direction:column;background:#030c19}
+.demo section{flex:none}
+#number{position:fixed;inset:0;display:grid;place-items:center;background:#061c2dec;color:white;font:bold 9vw system-ui;pointer-events:none}
