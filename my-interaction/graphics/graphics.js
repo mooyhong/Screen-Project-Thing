@@ -487,6 +487,21 @@ function drawFloor() {
   }
 }
 
+// ---------- MUSIC ----------
+// Browsers block sound until the first click, so the music starts with the first step.
+// Press M to turn it off or on.
+
+const music = new Audio("graphics/music/sleigh_ride_to_the_lake.mp3"); // path starts from index.html
+music.loop = true;
+music.volume = 0.4; // 0 = silent, 1 = full
+
+document.addEventListener("pointerdown", () => {
+  if (music.paused) music.play().catch((error) => console.warn("Music did not start:", error));
+});
+document.addEventListener("keydown", (event) => {
+  if (event.code === "KeyM" && !event.repeat) music.muted = !music.muted;
+});
+
 let lastTime = performance.now();
 
 function frame(now) {
