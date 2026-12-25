@@ -1,4 +1,4 @@
 @echo off
 cd /d "%~dp0"
-python serve.py --pair
+python open_displays.py
 if errorlevel 1 pause

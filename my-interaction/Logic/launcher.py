@@ -41,7 +41,7 @@ def run():
         num=roles[role]
         x,y,w,h=displays[num-1]
         url=f'http://127.0.0.1:8765/{role}.html?display={num}'
-        windows[role]=webview.create_window('Aurora • '+role,url,x=x,y=y,width=w,height=h,
+        windows[role]=webview.create_window('Starlight • '+role,url,x=x,y=y,width=w,height=h,
             js_api=Operator() if role=='admin' else None,
             background_color='#000000',on_top=role!='admin' and cfg['top'],
             frameless=True,easy_drag=False,resizable=False,focus=role=='admin')
@@ -50,7 +50,7 @@ def run():
         windows.pop('admin',None)
         close_all()
     primary.events.closed+=on_closed
-    profile=Path(os.environ['LOCALAPPDATA'])/'AuroraVenue'/'WebView'
+    profile=Path(os.environ['LOCALAPPDATA'])/'StarlightVenue'/'WebView'
     profile.mkdir(parents=True,exist_ok=True)
     webview.start(gui='edgechromium',private_mode=False,storage_path=str(profile))
     http.shutdown()

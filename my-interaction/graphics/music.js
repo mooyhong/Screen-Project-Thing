@@ -40,12 +40,14 @@
       if (err.name !== 'NotAllowedError') console.warn('Music unavailable',err)
     } finally { busy = false }
   }
+  function toggle(){muted=!muted;document.body.dataset.silent=String(muted);document.querySelector('#sound').textContent=muted?'Unmute':'Mute';sync();play()}
+  if(demo)document.querySelector('#sound').onclick=toggle
   addEventListener('pagehide',stop)
   addEventListener('aurora-stop',()=>{closed=true;stop()})
   addEventListener('pageshow',play)
   addEventListener('pointerdown',play)
   addEventListener('keydown',e=>{
-    if (e.code==='KeyM' && demo && !e.repeat) muted = !muted
+    if (e.code==='KeyM' && demo && !e.repeat) toggle()
     play()
   })
   addEventListener('storage',sync)

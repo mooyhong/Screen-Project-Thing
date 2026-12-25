@@ -1,28 +1,11 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Aurora Village • demo</title><link rel=stylesheet href=scene.css><body class=demo>
-<section id=wall><div id=wave aria-hidden=true></div><canvas></canvas></section>
-<section id=floor><canvas></canvas>
-<aside><b>✦ Aurora Village ✦</b>Tap the ice to launch fireworks</aside>
-</section>
-<script src=wave.js></script><script src=fit.js></script><script src=effects.js></script>
-<script>
-if(typeof window.drawStep!=='function'){
- document.querySelector('aside').textContent='Missing graphics scripts. Place this demo beside fit.js and effects.js.'
-}else{
- // Preview controls work even when only the graphics branch is checked out.
- const pad=document.querySelector('#floor')
- let count=0
- function shoot(x,y){
-  const time=performance.timeOrigin+performance.now()
-  window.drawStep({x,y,time,arrival:time+y*5500/6,seed:++count})
-  document.querySelector('aside').innerHTML='<b>✦ Aurora Village ✦</b>Fireworks launched · '+count
- }
- pad.addEventListener('pointerdown',e=>{
-  const r=pad.getBoundingClientRect()
-  shoot((e.clientX-r.left)/r.width,(e.clientY-r.top)/r.height)
- })
- addEventListener('keydown',e=>{
-  if(!e.repeat&&/^[1-9]$/.test(e.key))shoot((Number(e.key)-.5)/9,.7)
- })
-}
-</script>
-<script src="music.js"></script></body></html>
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Starlight Run • demo</title><link rel="stylesheet" href="scene.css"><body class="demo">
+<canvas id="wall" aria-label="Christmas in space and shared score"></canvas>
+<header><h1>Starlight Run</h1><small>Collect stars · Click, drag or use WASD</small><nav><button id="sound">Mute</button><button id="reset">Reset</button><button id="full">Full screen</button></nav></header>
+<canvas id="floor" aria-label="Step on the golden stars"></canvas>
+<output hidden></output>
+<script src="art.js"></script>
+<script src="scene.js"></script>
+<script src="../Logic/game.js"></script>
+<script src="../Logic/play.js"></script>
+<script src="music.js"></script>
+</body></html>

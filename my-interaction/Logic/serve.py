@@ -29,10 +29,11 @@ class Handler(SimpleHTTPRequestHandler):
             graphics = base
         from urllib.parse import urlsplit
         name = urlsplit(path).path.lstrip('/')
-        if name in ('input.js','control.js'):
+        if name in ('Logic/game.js','Logic/play.js'): name = name.split('/')[-1]
+        if name in ('game.js','play.js','control.js'):
             return str(base / name)
         if name in ('floor.html','wall.html','admin.html','demo.html','admin.css',
-                    'music.js','sleigh_ride_to_the_lake.mp3','scene.css','fit.js','wave.js','effects.js','village.jpg') or (
+                    'music.js','sleigh_ride_to_the_lake.mp3','scene.css','scene.js','art.js') or (
                     name.startswith('wave/') and name[5:-4].isdigit() and name.endswith('.png')):
             return str(graphics / name)
         return str(base / '.unavailable-resource')

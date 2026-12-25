@@ -67,12 +67,13 @@
      el('connection').textContent=d.connected?'Relay open':'Reconnecting'
    }else if(d.type==='ready')send('pause',{paused})
    else if(d.type==='setup'&&!form.open)form.showModal()
-   else if(d.time){el('count').textContent=++count;tone(d)}
+   else if(d.type==='state'){el('count').textContent=d.score}
+   else if(d.type==='effect'&&d.e.hit)tone({arrival:performance.timeOrigin+performance.now(),seed:d.e.score})
  }
  setInterval(update,1000);update()
  el('floorPreview').src='floor.html?preview=1'+(roles.floor?'&mirror=1':'')
  el('wallPreview').src='wall.html?preview=1'
- const test=()=>el('floorPreview').contentWindow.floorStep(Math.floor(Math.random()*92),Math.floor(Math.random()*88))
+ const test=()=>el('floorPreview').contentWindow.testStar()
  el('test').onclick=test
  el('pause').onclick=()=>{
    paused=!paused;send('pause',{paused});el('pause').textContent=paused?'Resume inputs':'Pause inputs'
@@ -91,7 +92,7 @@
      pending=setTimeout(()=>{pending=null;button.textContent=text},3000)
    }
  }
- confirmButton('reset',()=>{count=0;el('count').textContent=0;send('reset')})
+ confirmButton('reset',()=>{paused=false;el('pause').textContent='Pause inputs';count=0;el('count').textContent=0;send('reset')})
  confirmButton('quit',()=>{
    if(window.pywebview?.api)window.pywebview.api.quit_show()
    else{window.dispatchEvent(new Event('aurora-stop'));el('floorPreview').remove();el('wallPreview').remove();document.body.textContent='Preview ended. Close this tab and stop Preview.bat with Ctrl+C.'}
