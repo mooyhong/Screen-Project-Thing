@@ -21,6 +21,26 @@ def listen(sock):
                         q.put_nowait((time.monotonic(),x,y))
 
 class Handler(SimpleHTTPRequestHandler):
+    def translate_path(self, path):
+        # Public URLs remain flat across the two source directories.
+        base = Path(__file__).resolve().parent
+        graphics = base.parent / 'graphics'
+        if not (graphics / 'floor.html').is_file():
+            graphics = base
+        from urllib.parse import urlsplit
+        name = urlsplit(path).path.lstrip('/')
+        if name in ('input.js','control.js'):
+            return str(base / name)
+        if name in ('floor.html','wall.html','admin.html','demo.html','admin.css',
+                    'scene.css','fit.js','wave.js','effects.js','village.jpg') or (
+                    name.startswith('wave/') and name[5:-4].isdigit() and name.endswith('.png')):
+            return str(graphics / name)
+        return str(base / '.unavailable-resource')
+
+    def end_headers(self):
+        self.send_header('Cache-Control','no-store')
+        super().end_headers()
+
     def do_GET(self):
         if self.headers.get('Host') not in ('127.0.0.1:8765','localhost:8765'):
             return self.send_error(403)
@@ -71,8 +91,11 @@ def start(state):
 if __name__=='__main__':
     from display import DEFAULT
     server=start(dict(screens=[],roles={},settings=DEFAULT))
-    url='http://127.0.0.1:8765/admin.html'
-    print(url,flush=True)
-    if '--quiet' not in sys.argv:webbrowser.open(url)
+    pages=['wall','floor'] if '--pair' in sys.argv else ['admin']
+    for page in pages:
+        url='http://127.0.0.1:8765/'+page+'.html'
+        print(url,flush=True)
+        if '--quiet' not in sys.argv:webbrowser.open_new(url)
     try:threading.Event().wait()
     except KeyboardInterrupt:server.shutdown()
+
